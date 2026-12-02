@@ -18,7 +18,7 @@ def run() -> None:
     part2 = getattr(main, "part2")
     parse = getattr(main, "parse", lambda raw: raw)
     day = int(re.search(r"day(\d+)", main.__file__).group(1))
-    tests = importlib.import_module(f"day{day}_tests").tests
+    tests = importlib.import_module(f"tests.day{day}_tests").tests
     args = sys.argv[1:]
     if "-r" not in args:
         ok = True
