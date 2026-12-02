@@ -1,0 +1,28 @@
+{
+  "AoC day": {
+    "scope": "python",
+    "prefix": "aocday",
+    "description": "Advent of Code day skeleton",
+    "body": [
+      "import utils",
+      "from utils import log",
+      "",
+      "DAY = ${1:${TM_FILENAME_BASE/^day(\\d+)$/$1/}}",
+      "",
+      "",
+      "def part1(inpt: ${2:list[int]}) -> int:",
+      "    ${0:pass}",
+      "",
+      "",
+      "def part2(inpt: $2) -> int:",
+      "    pass",
+      "",
+      "",
+      "if __name__ == \"__main__\":",
+      "    inpt = utils.${3:listify_int}(utils.get_input(DAY))",
+      "    print(f\"Part 1: {part1(inpt)}\")",
+      "    print(f\"Part 2: {part2(inpt)}\")",
+      ""
+    ]
+  }
+}
