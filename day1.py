@@ -1,8 +1,7 @@
 import utils
 
 
-def part1() -> int:
-    inpt = utils.listify_int(utils.get_input(1))
+def part1(inpt) -> int:
     counts = {}
     for val in inpt:
         if val in counts:
@@ -29,8 +28,7 @@ def part1() -> int:
     return top3[0][0] * top3[1][0] * top3[2][0]
 
 
-def part2() -> int:
-    inpt = utils.listify_int(utils.get_input(1))
+def part2(inpt) -> int:
     counts = {}
     for val in inpt:
         if val in counts:
@@ -57,5 +55,6 @@ def part2() -> int:
 
 
 if __name__ == "__main__":
-    print(f"Part 1: {part1()}")
-    print(f"Part 2: {part2()}")
+    inpt = utils.listify_int(utils.get_input(1))
+    print(f"Part 1: {part1(inpt)}")
+    print(f"Part 2: {part2(inpt)}")
