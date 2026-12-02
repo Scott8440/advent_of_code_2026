@@ -1,4 +1,5 @@
 import utils
+from utils import log
 
 
 def part1(inpt) -> int:
@@ -24,7 +25,7 @@ def part1(inpt) -> int:
         if count > top3[2][1]:
             top3[2] = (val, count)
 
-    # print(top3)
+    log.debug(top3)
     return top3[0][0] * top3[1][0] * top3[2][0]
 
 
@@ -50,7 +51,7 @@ def part2(inpt) -> int:
         if count < min3[2][1]:
             min3[2] = (val, count)
 
-    # print(min3)
+    log.debug(min3)
     return min3[0][0] * min3[1][0] * min3[2][0]
 
 

@@ -1,6 +1,13 @@
+import logging
 import os
 import sys
 import urllib.request
+
+logging.basicConfig(
+    level=logging.DEBUG if os.environ.get("DEBUG") else logging.INFO,
+    format="%(levelname)s %(funcName)s: %(message)s",
+)
+log = logging.getLogger("aoc")
 
 
 def get_input(day: int) -> str:
