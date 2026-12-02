@@ -1,5 +1,3 @@
-# Day 1 part 1
-
 import os
 import sys
 import urllib.request
@@ -19,7 +17,7 @@ def get_input(day: int) -> str:
         return resp.read().decode()
 
 
-def listify_int(inpt: str) -> list[str]:
+def listify_int(inpt: str) -> list[int]:
     return [int(line.strip()) for line in inpt.split()]
 
 

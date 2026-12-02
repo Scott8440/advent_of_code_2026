@@ -19,7 +19,7 @@ def part1():
         # for i in list(test_inputs[2]):
         dist += dist_to_color(cur_char, i)
         cur_char = i
-    print(dist)
+    return dist
 
 
 def part2():
@@ -35,11 +35,10 @@ def part2():
         curr_char = next_char
         total_dist += dist
         counts[next_char] -= 1
-    print(total_dist)
+    return total_dist
 
 
 def most_dist(curr_char: str, counts: dict) -> str:
-    print(counts)
     max_char = ""
     max_dist = 0
     for char in counts:
@@ -48,7 +47,6 @@ def most_dist(curr_char: str, counts: dict) -> str:
             if dist > max_dist:
                 max_dist = dist
                 max_char = char
-    print(max_char, max_dist)
     return max_char, max_dist
 
 
@@ -65,5 +63,5 @@ def dist_to_color(start: str, end: str) -> int:
 
 
 if __name__ == "__main__":
-    # part1()
-    part2()
+    print(f"Part 1: {part1()}")
+    print(f"Part 2: {part2()}")
