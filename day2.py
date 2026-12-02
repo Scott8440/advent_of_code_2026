@@ -53,7 +53,9 @@ def dist_to_color(start: str, end: str) -> int:
     return dist
 
 
+parse = utils.listify_str
 if __name__ == "__main__":
-    inpt = utils.listify_str(utils.get_input(2))
-    print(f"Part 1: {part1(inpt)}")
-    print(f"Part 2: {part2(inpt)}")
+    # inpt = utils.listify_str(utils.get_input(2))
+    # print(f"Part 1: {part1(inpt)}")
+    # print(f"Part 2: {part2(inpt)}")
+    utils.run()
