@@ -6,7 +6,7 @@ import sys
 import urllib.request
 
 logging.basicConfig(
-    level=logging.DEBUG if os.environ.get("AOC_DEBUG") else logging.INFO,
+    level=logging.DEBUG if os.environ.get("DEBUG") else logging.INFO,
     format="%(levelname)s %(funcName)s: %(message)s",
 )
 log = logging.getLogger("aoc")
@@ -27,6 +27,7 @@ def run() -> None:
             for n, fn, exp in ((1, part1, exp1), (2, part2, exp2)):
                 if exp is None:
                     continue
+                log.debug(f"====RUNNING TEST {i}====")
                 got = fn(data)
                 ok = ok and got == exp
                 print(
@@ -59,6 +60,10 @@ def listify_int(inpt: str) -> list[int]:
 
 def listify_str(inpt: str) -> list[str]:
     return [line.strip() for line in inpt.split()]
+
+
+def listify_str_lists(inpt: str) -> list[list[str]]:
+    return [list(line.strip()) for line in inpt.split("\n")]
 
 
 if __name__ == "__main__":

@@ -58,7 +58,4 @@ def part2(inpt) -> int:
 parse = utils.listify_int
 
 if __name__ == "__main__":
-    # inpt = utils.listify_int(utils.get_input(1))
-    # print(f"Part 1: {part1(inpt)}")
-    # print(f"Part 2: {part2(inpt)}")
     utils.run()
