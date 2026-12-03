@@ -53,7 +53,7 @@ def get_rotated_corners(i1, j1, i2, j2) -> list[tuple[int, int]]:
     #  1. (0,1)+(+1, +3)   (1,4)
     #  2. (1,4)+(+3,-1)    (4,3)
     #  3. (4,3)+(-1,-3)    (3,0)
-    c2 = (i1 + diff_i, j1 + diff_j)
+    c2 = (i2, j2)
     c3 = (c2[0] + diff_j, c2[1] - diff_i)
     c4 = (c3[0] - diff_i, c3[1] - diff_j)
     return [c3, c4]
