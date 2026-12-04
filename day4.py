@@ -51,11 +51,11 @@ def attempt_min(num_insts: int, code: str) -> bool:
         mod_idx = idx % num_insts
         if mod_idx in attempt:
             if attempt[mod_idx] != c and attempt[mod_idx] != "?" and c != "?":
-                # log.debug(f"{idx} ({mod_idx}) collision: {attempt[mod_idx]} - {c}")
                 return False
+            if attempt[mod_idx] == "?":
+                attempt[mod_idx] = c
         else:
             attempt[mod_idx] = c
-            # log.debug(f"updated attempt: {attempt}")
     return True
 
 
@@ -64,12 +64,11 @@ def part1(inpt: list[str]) -> int:
     total_instructions = 0
     for barcode in inpt:
         total_instructions += min_instructions(barcode)
-        log.debug(f"`{barcode}`:\t{min_instructions(barcode)}")
     return total_instructions
 
 
 def part2(inpt: list[str]) -> int:
-    pass
+    return min_instructions("".join(inpt))
 
 
 parse = utils.listify_str

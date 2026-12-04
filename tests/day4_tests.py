@@ -5,4 +5,5 @@ tests = [
     ("???", 1, None),
     ("rgbrgbrgbr", 3, None),
     ("?rv", 2, None),
+    ("??o?v", 3, None),
 ]
