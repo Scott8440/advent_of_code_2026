@@ -1,3 +1,4 @@
+import argparse
 import importlib
 import logging
 import os
@@ -12,6 +13,22 @@ logging.basicConfig(
 log = logging.getLogger("aoc")
 
 
+def _parse_args() -> argparse.Namespace:
+    p = argparse.ArgumentParser()
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument(
+        "-t",
+        "--test",
+        nargs="*",
+        type=int,
+        metavar="N",
+        help="tests only; optionally only test number(s) N",
+    )
+    mode.add_argument("-r", "--real", action="store_true", help="real input only")
+    p.add_argument("-p", "--part", type=int, choices=(1, 2), help="run only this part")
+    return p.parse_args()
+
+
 def run() -> None:
     main = sys.modules["__main__"]
     part1 = getattr(main, "part1")
@@ -19,25 +36,37 @@ def run() -> None:
     parse = getattr(main, "parse", lambda raw: raw)
     day = int(re.search(r"day(\d+)", main.__file__).group(1))
     tests = importlib.import_module(f"tests.day{day}_tests").tests
-    args = sys.argv[1:]
-    if "-r" not in args:
+    args = _parse_args()
+    parts = ((1, part1), (2, part2))
+    if args.part:
+        parts = (parts[args.part - 1],)
+
+    if not args.real:
         ok = True
-        for i, (raw, exp1, exp2) in enumerate(tests):
+        selected = args.test if args.test else range(len(tests))
+        for i in selected:
+            if not 0 <= i < len(tests):
+                print(f"no test {i} (have 0-{len(tests) - 1})")
+                return
+            raw, *expected = tests[i]
             data = parse(raw)
-            for n, fn, exp in ((1, part1, exp1), (2, part2, exp2)):
+            for n, fn in parts:
+                exp = expected[n - 1]
                 if exp is None:
                     continue
-                log.debug(f"====RUNNING TEST {i}====")
+                log.debug(f"====RUNNING TEST {i} PART {n}====")
                 got = fn(data)
                 ok = ok and got == exp
                 print(
-                    f"test {i} part {n}: {'ok' if got == exp else 'FAIL'} {f"(got {got}, expected {exp})" if not (got == exp) else ""}"
+                    f"test {i} part {n}: "
+                    + ("ok" if got == exp else f"FAIL (got {got}, expected {exp})")
                 )
-        if not ok or "-t" in args:
+        if not ok or args.test is not None:
             return
+
     data = parse(get_input(day))
-    print(f"Part 1: {part1(data)}")
-    print(f"Part 2: {part2(data)}")
+    for n, fn in parts:
+        print(f"Part {n}: {fn(data)}")
 
 
 def get_input(day: int) -> str:
