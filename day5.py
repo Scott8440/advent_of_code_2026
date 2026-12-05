@@ -34,52 +34,33 @@ def apply_button(current: int, button: str, limit: int = None) -> int:
     return new
 
 
-
-def part1(inpt: list[int]) -> int:
+def search(buttons: list[str], screen_limit: int = None, max_presses: int = None):
     seen = set([0])
-
+    frontier = set([0])
     num_presses = 0
-    while num_presses < 3:
-        for val in list(seen):
+    while True:
+        if max_presses and num_presses >= max_presses:
+            break
+        new_to_check = list(frontier)
+        for val in new_to_check:
             for but in buttons:
-                new = apply_button(val, but)
+                new = apply_button(val, but, limit=screen_limit)
                 log.debug(f"{val} -> {but} -> {new}")
-                seen.add(new)
-        log.debug(seen)
+                frontier.add(new)
+        frontier = frontier - seen
+        log.debug(frontier)
+        if not frontier:
+            break
+        seen.update(frontier)
         num_presses += 1
     return sum(seen) 
 
-def part2(inpt: list[int]) -> int:
-    seen = set([0])
-    frontier = set([0])
-    while True:
-        new_to_check = list(frontier)
-        frontier = set()
-        for val in new_to_check:
-            for but in buttons:
-                new = apply_button(val, but, limit=5)
-                log.debug(f"{val} -> {but} -> {new}")
-                frontier.add(new)
-        log.debug(frontier)
-        if not frontier - seen:
-            break
-        seen.update(frontier)
-    return sum(seen) 
 
-# old implementation
-def part2_old(inpt: list[int]) -> int:
-    seen = set([0])
-    while True:
-        num_current_seen = len(seen)
-        for val in list(seen):
-            for but in buttons:
-                new = apply_button(val, but, limit=5)
-                log.debug(f"{val} -> {but} -> {new}")
-                seen.add(new)
-        log.debug(seen)
-        if num_current_seen == len(seen):
-            break
-    return sum(seen) 
+def part1(inpt: list[int]) -> int:
+    return search(buttons, max_presses = 3) 
+
+def part2(inpt: list[int]) -> int:
+    return search(buttons, screen_limit=4) 
 
 parse = utils.listify_str
 
