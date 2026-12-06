@@ -37,6 +37,33 @@ class Connection:
         conns = [int(y) for y in inpt[inpt.find("-")+1:].split(",")]
         return cls(left, conns)
 
+def count_from_edge(grid: Grid) -> dict[int, int]:
+    distances = {}
+    left_to_search = set()
+    # first find corners and edges
+    for left in grid.nodes.keys():
+        if len(grid.nodes[left]) == 2 or len(grid.nodes[left]) == 3:
+            distances[left] = 0
+        else:
+            left_to_search.add(left)
+    
+    # now for each in left_to_search, use min(conns)+1. Iterate until none left
+    while left_to_search:
+        new_left_to_search = set()
+        for left in left_to_search:
+            minn = math.inf
+            for right in grid.nodes[left]:
+                if right in distances and distances[right] < minn:
+                    minn = distances[right]
+            if minn == math.inf:
+                new_left_to_search.add(left)
+            else:
+                distances[left] = minn + 1
+        left_to_search = new_left_to_search
+
+    return distances
+
+
 def count_to_edge(grid: Grid) -> dict[int, int]:
     print("*")
     log.debug(grid)
@@ -97,9 +124,15 @@ def part1(inpt: list[str]) -> int:
     log.debug(inpt)
     grid = make_connections(inpt)
     grid.print()
-    distances = count_to_edge(grid)
+    distances = count_from_edge(grid)
     print(distances)
-    return max(range(1,len(distances)), key=lambda i: distances[i])
+    maxx = 0
+    max_id = None
+    for i in distances.keys():
+        if distances[i] > maxx:
+            max_id = i
+
+    return max_id
 
 
 def part2(inpt: list[str]) -> int:
