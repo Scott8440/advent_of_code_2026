@@ -39,69 +39,49 @@ class Connection:
 
 def count_from_edge(grid: Grid) -> dict[int, int]:
     distances = {}
-    left_to_search = set()
+    frontier = set()
     # first find corners and edges
     for left in grid.nodes.keys():
         if len(grid.nodes[left]) == 2 or len(grid.nodes[left]) == 3:
             distances[left] = 0
-        else:
-            left_to_search.add(left)
+            frontier.add(left)
     
-    # now for each in left_to_search, use min(conns)+1. Iterate until none left
-    while left_to_search:
-        new_left_to_search = set()
-        for left in left_to_search:
-            minn = math.inf
+    # now expand from each newly found node
+    while frontier:
+        new_frontier = set()
+        for left in frontier:
             for right in grid.nodes[left]:
-                if right in distances and distances[right] < minn:
-                    minn = distances[right]
-            if minn == math.inf:
-                new_left_to_search.add(left)
-            else:
-                distances[left] = minn + 1
-        left_to_search = new_left_to_search
+                if right not in distances:
+                    distances[right] = distances[left]+1
+                    new_frontier.add(right)
+        frontier = new_frontier
 
     return distances
 
-
-def count_to_edge(grid: Grid) -> dict[int, int]:
-    print("*")
-    log.debug(grid)
-    print("*")
-    distances = {}
-    visited = set()
-
-    def count_single_edge(left: int, frm: int = None) -> int:
-        visited.add(left)
-        log.debug(f"** Start for {left} **")
-        if left in distances:
-            log.debug(f"  found in dict")
-            return distances[left]
-        num_conns = len(grid.nodes[left])
-        if num_conns == 2 or num_conns == 3:
-            log.debug(f"  found via count")
-            distances[left] = 0
-            return 0
-        else:
-            if left == 1671:
-                print("break")
-            log.debug(f"  searching")
-            minn = math.inf 
-            for s in grid.nodes[left]:
-                if s in visited:
-                    continue
-                dist = count_single_edge(s, frm=left)
-                if dist < minn:
-                    minn = dist
-            assert(minn != math.inf)
-            log.debug(f"  found {minn + 1}")
-            return minn + 1
-            # return min([count_single_edge(x) for x in grid.nodes[left] if x not in visted])+1
+def bfs(grid: Grid, start_node: int, end_node: int) -> int:
+    if start_node == end_node:
+        return 0
+    distances = {start_node: 0}
+    frontier = set(grid.nodes[start_node])
+    # first find corners and edges
+    # for left in grid.nodes.keys():
+    #     if len(grid.nodes[left]) == 2 or len(grid.nodes[left]) == 3:
+    #         distances[left] = 0
+    #         frontier.add(left)
     
-    for left in grid.nodes.keys():
-        distances[left] = count_single_edge(left)
-
-    return distances
+    # now expand from each newly found node
+    dist = 1
+    while frontier:
+        new_frontier = set()
+        for left in frontier:
+            for right in grid.nodes[left]:
+                if left == right:
+                    continue
+                if right == end_node:
+                    return dist+1
+                new_frontier.add(right)
+        frontier = new_frontier
+        dist += 1
 
 
 def make_connections(inpt: list[Connection]) -> Grid:
@@ -120,6 +100,15 @@ def make_connections(inpt: list[Connection]) -> Grid:
                 ret[right].update(set([left]))
     return Grid(ret)
 
+
+def find_corners(grid: Grid) -> list[int]:
+    corners = []
+    for left in grid.nodes.keys():
+        if len(grid.nodes[left]) == 2:
+            corners.append(left)
+    return corners
+
+
 def part1(inpt: list[str]) -> int:
     log.debug(inpt)
     grid = make_connections(inpt)
@@ -130,13 +119,21 @@ def part1(inpt: list[str]) -> int:
     max_id = None
     for i in distances.keys():
         if distances[i] > maxx:
+            maxx = distances[i]
             max_id = i
 
     return max_id
 
 
 def part2(inpt: list[str]) -> int:
-    pass
+    grid = make_connections(inpt)
+    corners = find_corners(grid)
+    print(f"Total nodes: {len(grid.nodes)}")
+    print(f"square size: {math.sqrt(len(grid.nodes))}")
+    for i in range(len(corners)):
+        print(f"dist: {corners[0]} - {corners[i]} = {bfs(grid, corners[0], corners[i])}")
+
+    return 0
 
 def parse(raw: str) -> list[Connection]:
     return [Connection.from_str(line) for line in raw.split()]
