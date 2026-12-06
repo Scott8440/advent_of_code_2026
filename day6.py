@@ -58,11 +58,11 @@ def count_from_edge(grid: Grid) -> dict[int, int]:
 
     return distances
 
-def bfs(grid: Grid, start_node: int, end_node: int) -> int:
-    if start_node == end_node:
-        return 0
+def bfs(grid: Grid, start_node: int) -> dict[int, int]:
+    # if start_node == end_node:
+    #     return 0
     distances = {start_node: 0}
-    frontier = set(grid.nodes[start_node])
+    frontier = set([start_node])
     # first find corners and edges
     # for left in grid.nodes.keys():
     #     if len(grid.nodes[left]) == 2 or len(grid.nodes[left]) == 3:
@@ -70,18 +70,23 @@ def bfs(grid: Grid, start_node: int, end_node: int) -> int:
     #         frontier.add(left)
     
     # now expand from each newly found node
-    dist = 1
+    dist = 0
     while frontier:
         new_frontier = set()
         for left in frontier:
             for right in grid.nodes[left]:
                 if left == right:
                     continue
-                if right == end_node:
-                    return dist+1
+                if right in distances:
+                    continue
+                # if right == end_node:
+                    # distances[right] = dist+1
+                    # return dist+1
                 new_frontier.add(right)
+                distances[right] = dist+1
         frontier = new_frontier
         dist += 1
+    return distances
 
 
 def make_connections(inpt: list[Connection]) -> Grid:
@@ -125,14 +130,38 @@ def part1(inpt: list[str]) -> int:
     return max_id
 
 
+def calc_r_c(distsA: dict[int, int], distsB: dict[int, int], L: int, node: int) -> tuple[int, int]:
+    dA = distsA[node]
+    dB = distsB[node]
+    r = (dA + dB - L) / 2
+    c = (dA - dB + L) / 2
+    return (r,c)
+
 def part2(inpt: list[str]) -> int:
     grid = make_connections(inpt)
     corners = find_corners(grid)
-    print(f"Total nodes: {len(grid.nodes)}")
-    print(f"square size: {math.sqrt(len(grid.nodes))}")
+    L = math.sqrt(len(grid.nodes)) - 1
+    print(f"L: {L}")
+    a = corners[0]
+    b = None
+    distsA = bfs(grid, a)
     for i in range(len(corners)):
-        print(f"dist: {corners[0]} - {corners[i]} = {bfs(grid, corners[0], corners[i])}")
+        if distsA[corners[i]] == L:
+            b = corners[i]
+    # print(f"A: {a}, b: {b}")
+    distsB = bfs(grid, b)
+    # for i in corners:
+    #     print(f"{i}: {calc_r_c(distsA, distsB, L, i)}")
 
+    expected = {1: (47,30), 2: (29,59), 3: (56,35)}
+    # for rot in [(1,1),(-1,1),(-1,-1),(1,-1)]:
+        # try this rotation
+    c1 = calc_r_c(distsA, distsB, L, 1)
+    c2 = calc_r_c(distsA, distsB, L, 2)
+    c3 = calc_r_c(distsA, distsB, L, 3)
+    print(c1)
+    print(c2)
+    print(c3)
     return 0
 
 def parse(raw: str) -> list[Connection]:
