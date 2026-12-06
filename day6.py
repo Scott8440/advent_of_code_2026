@@ -137,7 +137,7 @@ def calc_r_c(distsA: dict[int, int], distsB: dict[int, int], L: int, node: int) 
     c = (dA - dB + L) / 2
     return (r,c)
 
-def part2(inpt: list[str]) -> int:
+def part2(inpt: list[str]) -> str:
     grid = make_connections(inpt)
     corners = find_corners(grid)
     L = math.sqrt(len(grid.nodes)) - 1
@@ -154,14 +154,39 @@ def part2(inpt: list[str]) -> int:
     #     print(f"{i}: {calc_r_c(distsA, distsB, L, i)}")
 
     expected = {1: (47,30), 2: (29,59), 3: (56,35)}
-    # for rot in [(1,1),(-1,1),(-1,-1),(1,-1)]:
-        # try this rotation
     c1 = calc_r_c(distsA, distsB, L, 1)
     c2 = calc_r_c(distsA, distsB, L, 2)
     c3 = calc_r_c(distsA, distsB, L, 3)
-    print(c1)
-    print(c2)
-    print(c3)
+    for swap in (False, True):
+        for sr in (1, -1):
+            for sc in (1,-1):
+                (u1,v1) = (c1[0], c1[1])
+                (u2,v2) = (c2[0], c2[1])
+                (u3,v3) = (c3[0], c3[1])
+                if swap:
+                    (v1,u1) = (c1[0], c1[1])
+                    (v2,v2) = (c2[0], c2[1])
+                    (v3,u3) = (c3[0], c3[1])
+                p1 = (sr*u1, sc*v1)
+                p2 = (sr*u2, sc*v2)
+                p3 = (sr*u3, sc*v3)
+
+                t = expected[1] - p1
+
+                if p2 + t == expected[2] and p3+t == expected[3]:
+                    c2026 = calc_r_c(distsA, distsB, L, 2026)
+                    (u2026, v2026) = (c2026[0], c2026[1])
+                    if swap:
+                        (v2026, u2026) = (c2026[0], c2026[1])
+
+                    ans = (sr*u2026, sc*v2026) + t
+                    return f"{ans[0]},{ans[1]}"
+
+    # for rot in [(1,1),(-1,1),(-1,-1),(1,-1)]:
+        # try this rotation
+    # print(c1)
+    # print(c2)
+    # print(c3)
     return 0
 
 def parse(raw: str) -> list[Connection]:
