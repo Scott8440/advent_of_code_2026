@@ -94,6 +94,9 @@ def listify_str(inpt: str) -> list[str]:
 def listify_str_lists(inpt: str) -> list[list[str]]:
     return [list(line.strip()) for line in inpt.split("\n")]
 
+def lists_of_strs(inpt: str) -> list[str]:
+    return [line.strip() for line in inpt.split("\n") if line]
+
 
 if __name__ == "__main__":
     day = int(sys.argv[1])
